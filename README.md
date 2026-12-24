@@ -4,7 +4,7 @@ Um site estático (GitHub Pages) que ajuda quem mantém cópias white-label dos 
 
 **Abrir:** https://moljud-open-source.github.io/send-sync-observable-boierplate-solver/
 
-## O que ele faz
+## O que ele faz 
 
 Chancela, Edge Send, Moljud Research e os demais são feitos para serem copiados (fork), receberem a marca de cada organização e continuarem recebendo as novas versões. Cada cópia já tem um workflow, `.github/workflows/sync.yml`, que traz a nova versão quando recebe uma requisição.
 
