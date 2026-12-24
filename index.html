@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Configurador de sync · Send observando os repositórios</title>
   <meta name="description" content="Gera os disparos do Edge Send que mantêm as suas cópias white-label atualizadas com os repositórios open source.">
+  <link rel="icon" href="label/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="stylesheet" href="label/theme.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <div class="wrap bar">
+    <a class="brand" href="https://github.com/Moljud-Open-Source"><img class="logo logo-light" src="label/logo.svg" alt="Moljud"><img class="logo logo-dark" src="label/logo-dark.svg" alt="Moljud"><span class="prod">Edge Send · Sync</span></a>
+    <a class="bar-link" href="https://github.com/Moljud-Open-Source/send-sync-observable-boierplate-solver">GitHub</a>
+  </div>
   <header class="top">
     <div class="wrap">
-      <p class="eyebrow">Edge Send · Sync</p>
-      <h1>Mantenha suas cópias atualizadas sozinhas</h1>
+      <h1>Mantenha suas cópias atualizadas <em>sozinhas</em></h1>
       <p class="lead">Escolha quais repositórios o seu Send deve observar. Quando um deles receber um commit ou uma release, o Send dispara o workflow <code>Sync</code> da sua cópia, que traz a novidade mantendo a sua marca. No fim você baixa um JSON e importa no Send.</p>
       <p class="note">Esta página roda só no seu navegador: nada é enviado a servidor algum, e ela nunca pede o seu token.</p>
     </div>
@@ -92,7 +98,8 @@
   </main>
 
   <footer class="wrap foot">
-    <p>Código aberto (MIT). <a href="https://github.com/Moljud-Open-Source/send-sync-observable-boierplate-solver">Repositório</a> · <a href="https://github.com/Moljud-Open-Source/send/blob/main/docs/api.md">API do Edge Send</a> · <button id="reset" class="link" type="button">Recomeçar do zero</button></p>
+    <p class="org">MOLJUD · Open Source</p>
+    <p>Código aberto (MIT); a marca Moljud não (<a href="https://github.com/Moljud-Open-Source/send-sync-observable-boierplate-solver/blob/main/LICENSE-BRAND.md">licença da marca</a>). <a href="https://github.com/Moljud-Open-Source/send-sync-observable-boierplate-solver">Repositório</a> · <a href="https://github.com/Moljud-Open-Source/send/blob/main/docs/api.md">API do Edge Send</a> · <button id="reset" class="link" type="button">Recomeçar do zero</button></p>
   </footer>
 
   <script type="module" src="assets/app.js"></script>

@@ -51,6 +51,7 @@ SEND_VALIDATE=../send/sandbox/validate.ts npm test
 - `assets/catalog.js`: os repositórios oferecidos e o script de `sync/` de cada um. Um repositório novo do ecossistema entra aqui.
 - `assets/generate.js`: transforma a configuração na lista de disparos (roda também no Node, nos testes).
 - `assets/app.js` e `assets/style.css`: a página.
+- `label/`: a marca (cores e fontes em `theme.css`, logotipos e ícone). É da Moljud e não está sob a licença MIT: veja [LICENSE-BRAND.md](LICENSE-BRAND.md).
 
 ## Publicação
 
@@ -58,4 +59,4 @@ SEND_VALIDATE=../send/sandbox/validate.ts npm test
 
 ## Licença
 
-[MIT](LICENSE).
+[MIT](LICENSE) para o código. A marca em `label/` é da Moljud: [LICENSE-BRAND.md](LICENSE-BRAND.md).
