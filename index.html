@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurador de sync · Send observando os repositórios</title>
+  <meta name="description" content="Gera os disparos do Edge Send que mantêm as suas cópias white-label atualizadas com os repositórios open source.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Edge Send · Sync</p>
+      <h1>Mantenha suas cópias atualizadas sozinhas</h1>
+      <p class="lead">Escolha quais repositórios o seu Send deve observar. Quando um deles receber um commit ou uma release, o Send dispara o workflow <code>Sync</code> da sua cópia, que traz a novidade mantendo a sua marca. No fim você baixa um JSON e importa no Send.</p>
+      <p class="note">Esta página roda só no seu navegador: nada é enviado a servidor algum, e ela nunca pede o seu token.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="t-geral">
+      <h2 id="t-geral"><span class="step">1</span> Onde estão as suas cópias</h2>
+      <div class="grid">
+        <label class="field">
+          <span>Usuário ou organização no GitHub</span>
+          <input id="owner" type="text" placeholder="minha-empresa" autocomplete="off" spellcheck="false">
+          <small>O dono dos seus forks. Dá para trocar por repositório, em “Avançado”.</small>
+        </label>
+        <label class="field">
+          <span>Nome da credencial no Send</span>
+          <input id="credential" type="text" placeholder="GITHUB_TOKEN" autocomplete="off" spellcheck="false">
+          <small>O token fica guardado no Send com esse nome; o JSON só leva o nome.</small>
+        </label>
+        <div class="field">
+          <span>Intervalo padrão de verificação</span>
+          <div class="inline">
+            <span class="pre">a cada</span>
+            <input id="every" type="number" min="1" step="1" inputmode="numeric" aria-label="Intervalo">
+            <select id="unit" aria-label="Unidade">
+              <option value="minutes">minutos</option>
+              <option value="hours">horas</option>
+              <option value="days">dias</option>
+            </select>
+            <button id="apply-interval" class="btn ghost" type="button">Aplicar a todos</button>
+          </div>
+          <small>De quanto em quanto tempo o Send pergunta ao GitHub se há novidade.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-repos">
+      <div class="head">
+        <h2 id="t-repos"><span class="step">2</span> Repositórios a acompanhar</h2>
+        <div class="bulk">
+          <button id="all-commit" class="btn ghost" type="button">Todos por commit</button>
+          <button id="all-release" class="btn ghost" type="button">Todos por release</button>
+        </div>
+      </div>
+      <ul id="repos" class="repos"></ul>
+      <details class="add">
+        <summary>Adicionar outro repositório</summary>
+        <form id="add-form" class="grid">
+          <label class="field"><span>Repositório observado</span><input name="source" type="text" placeholder="dono/repositorio" required spellcheck="false" autocomplete="off"></label>
+          <label class="field"><span>Script de sync/ (sem .ts)</span><input name="script" type="text" placeholder="meu-produto" required spellcheck="false" autocomplete="off"></label>
+          <div class="field end"><button class="btn" type="submit">Adicionar</button></div>
+        </form>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="t-json">
+      <h2 id="t-json"><span class="step">3</span> O JSON para o Send</h2>
+      <ul id="problems" class="problems" aria-live="polite"></ul>
+      <div class="actions">
+        <button id="download" class="btn primary" type="button">Baixar sends-sync.json</button>
+        <button id="copy" class="btn" type="button">Copiar</button>
+        <span id="count" class="count"></span>
+      </div>
+      <pre id="output" class="output" tabindex="0" aria-label="JSON gerado"></pre>
+    </section>
+
+    <section class="card" aria-labelledby="t-passos">
+      <h2 id="t-passos"><span class="step">4</span> Colocando para funcionar</h2>
+      <ol class="steps">
+        <li><strong>Ative o Actions em cada cópia.</strong> Num fork, abra a aba <em>Actions</em> uma vez e habilite os workflows. A cópia precisa ter o arquivo <code>.github/workflows/sync.yml</code>.</li>
+        <li><strong>Crie um token do GitHub.</strong> Em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained tokens</a>, selecione <em>só</em> os repositórios das suas cópias e dê <em>Contents: Read and write</em>. <span id="pr-hint" hidden>Como há cópias com pull request, libere também em cada uma: <em>Settings → Actions → General → Allow GitHub Actions to create and approve pull requests</em>.</span></li>
+        <li><strong>Guarde o token no Send.</strong> No painel do seu Send, em <em>Credenciais</em>, crie <code id="cred-name">GITHUB_TOKEN</code> com o token como valor. Faça isso antes de importar: o Send recusa um disparo que usa uma credencial que não existe.</li>
+        <li><strong>Importe o JSON.</strong> Na lista de disparos, <em>Importar disparos em lote</em> → escolha o <code>sends-sync.json</code>. Um id que já existe é mantido como está: para mudar um disparo, apague-o no Send e importe de novo.</li>
+        <li><strong>Pronto.</strong> A primeira verificação de cada disparo só registra o estado atual; a partir da próxima mudança o Send atualiza a cópia. Para trazer a versão de agora, rode o workflow uma vez em <em>Actions → Sync → Run workflow</em>.</li>
+      </ol>
+      <p class="note">O Send entrega a versão exata que viu (a tag da release ou o commit) no campo <code>ref</code>. Cópias com o motor Redoma anterior à versão 0.7.0 ignoram esse campo e trazem o que o <code>sync/sources.ts</code> delas indica (por padrão, o último commit da branch principal); elas passam a respeitar o <code>ref</code> depois da primeira atualização. Uma atualização cujos testes falham não é publicada.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Código aberto (MIT). <a href="https://github.com/Moljud-Open-Source/send-sync-observable-boierplate-solver">Repositório</a> · <a href="https://github.com/Moljud-Open-Source/send/blob/main/docs/api.md">API do Edge Send</a> · <button id="reset" class="link" type="button">Recomeçar do zero</button></p>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
